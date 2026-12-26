@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { SectionTitle, PlaceholderNote } from '../components/Layout.jsx';
+import Tilt from '../components/Tilt.jsx';
 import { donationPurposes } from '../data/siteData.js';
 
 export default function Donate({ go }) {
@@ -28,13 +29,15 @@ export default function Donate({ go }) {
 
       <div className="grid gap-6 md:grid-cols-3" role="group" aria-label="Donation purpose">
         {donationPurposes.map((p) => (
+          <Tilt key={p.id} className="h-full">
           <button key={p.id} type="button" onClick={() => { setPurpose(p.id); setSubmitted(false); }} aria-pressed={purpose === p.id}
-            className={`rounded-3xl border p-6 text-left shadow-sm transition focus:outline-none focus:ring-2 focus:ring-amber-400 ${purpose === p.id ? 'border-amber-500 bg-amber-50 ring-2 ring-amber-200' : 'border-amber-100 bg-white hover:bg-[#fffaf0]'}`}>
+            className={`h-full w-full rounded-3xl border p-6 text-left shadow-sm transition focus:outline-none focus:ring-2 focus:ring-amber-400 ${purpose === p.id ? 'border-amber-500 bg-amber-50 ring-2 ring-amber-200' : 'border-amber-100 bg-white hover:bg-[#fffaf0]'}`}>
             <span className="text-4xl" aria-hidden="true">{p.icon}</span>
             <span className="mt-3 block font-display text-xl font-bold text-orange-950">{p.title}</span>
             <span className="mt-2 block text-sm leading-relaxed text-stone-600">{p.text}</span>
             {purpose === p.id && <span className="mt-3 inline-block rounded-full bg-amber-600 px-3 py-1 text-xs font-bold text-white">Selected</span>}
           </button>
+          </Tilt>
         ))}
       </div>
 
@@ -88,7 +91,7 @@ export default function Donate({ go }) {
         </section>
 
         <div className="space-y-6">
-          <section className="rounded-3xl border border-amber-200 bg-[#fffaf0] p-7 text-center shadow-sm" aria-labelledby="upi-h">
+          <Tilt><section className="rounded-3xl border border-amber-200 bg-[#fffaf0] p-7 text-center shadow-sm" aria-labelledby="upi-h">
             <h3 id="upi-h" className="font-display text-xl font-bold text-orange-950">UPI QR Code</h3>
             <div className="mx-auto mt-4 grid h-52 w-52 place-items-center rounded-2xl border-2 border-dashed border-amber-400 bg-white p-4" aria-label="UPI QR code placeholder">
               <div>
@@ -97,9 +100,9 @@ export default function Donate({ go }) {
               </div>
             </div>
             <p className="mt-3 text-sm text-stone-600">UPI ID: <strong>[OFFICIAL DETAILS NEEDED]</strong></p>
-          </section>
+          </section></Tilt>
 
-          <section className="rounded-3xl border border-amber-200 bg-white p-7 shadow-sm" aria-labelledby="bank-h">
+          <Tilt><section className="rounded-3xl border border-amber-200 bg-white p-7 shadow-sm" aria-labelledby="bank-h">
             <h3 id="bank-h" className="font-display text-xl font-bold text-orange-950">Bank Details</h3>
             <dl className="mt-4 space-y-2 text-sm">
               {['Account Name', 'Account Number', 'IFSC Code', 'Bank & Branch'].map((k) => (
@@ -109,7 +112,7 @@ export default function Donate({ go }) {
               ))}
             </dl>
             <p className="mt-3 text-xs text-stone-500">No banking information has been invented. Publish only verified details provided by the temple trust.</p>
-          </section>
+          </section></Tilt>
         </div>
       </div>
 

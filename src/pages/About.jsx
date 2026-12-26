@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { SceneArt, SaiBabaFigure } from '../components/Artwork.jsx';
 import { SectionTitle, PlaceholderNote } from '../components/Layout.jsx';
+import Tilt from '../components/Tilt.jsx';
 import { dailyActivities, teachings } from '../data/siteData.js';
 
 const blocks = [
@@ -21,12 +22,14 @@ export default function About({ go }) {
       <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
         <div className="space-y-10">
           {blocks.map((b, i) => (
+            <Tilt key={b.id}>
             <motion.section key={b.id} id={b.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
               className="rounded-3xl border border-amber-100 bg-[#fffaf0] p-7 shadow-sm" aria-labelledby={`${b.id}-h`}>
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-amber-700">{b.eyebrow}</p>
               <h3 id={`${b.id}-h`} className="mt-2 font-display text-2xl font-bold text-orange-950">{b.title}</h3>
               <p className="mt-3 leading-relaxed text-stone-700">{b.text}</p>
             </motion.section>
+            </Tilt>
           ))}
 
           <section className="rounded-3xl border border-amber-100 bg-white p-7 shadow-sm" aria-labelledby="vision-h">
@@ -57,10 +60,12 @@ export default function About({ go }) {
         <SectionTitle eyebrow="Teachings" title="Sai Baba Teachings" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {teachings.map((t) => (
-            <article key={t.title} className="rounded-3xl border border-amber-100 bg-[#fffaf0] p-6 shadow-sm">
+            <Tilt key={t.title} className="h-full">
+            <article key={t.title} className="h-full rounded-3xl border border-amber-100 bg-[#fffaf0] p-6 shadow-sm">
               <h3 className="font-display text-lg font-bold text-orange-950">{t.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-stone-600">{t.text}</p>
             </article>
+            </Tilt>
           ))}
         </div>
       </section>

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SceneArt } from '../components/Artwork.jsx';
 import { SectionTitle, PlaceholderNote } from '../components/Layout.jsx';
+import Tilt from '../components/Tilt.jsx';
 import { galleryCategories, galleryItems } from '../data/siteData.js';
 
 export default function Gallery() {
@@ -42,8 +43,9 @@ export default function Gallery() {
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {filtered.map((item, i) => (
+            <Tilt key={item.id} className="h-full">
             <motion.figure key={item.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}
-              className="overflow-hidden rounded-3xl border border-amber-200 bg-white shadow-sm hover:shadow-lg">
+              className="h-full overflow-hidden rounded-3xl border border-amber-200 bg-white shadow-sm">
               <button type="button" onClick={() => setLightbox(i)} className="relative block w-full focus:outline-none focus:ring-2 focus:ring-amber-400"
                 aria-label={`Open ${item.title} (${item.category})${item.type === 'video' ? ' video' : ''}`}>
                 <div className="aspect-[4/3]"><SceneArt scene={item.scene} title={item.title} /></div>
@@ -58,6 +60,7 @@ export default function Gallery() {
                 <span className="text-xs font-semibold uppercase tracking-wide text-amber-700">{item.category}</span>
               </figcaption>
             </motion.figure>
+            </Tilt>
           ))}
         </AnimatePresence>
       </div>

@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { SceneArt } from '../components/Artwork.jsx';
 import { SectionTitle, PlaceholderNote } from '../components/Layout.jsx';
+import ScrollVideoHero from '../components/ScrollVideoHero.jsx';
+import Tilt from '../components/Tilt.jsx';
 import { annadanamEvents, galleryItems } from '../data/siteData.js';
 
 const steps = [
@@ -18,6 +20,59 @@ export default function Annadanam({ go }) {
   const photos = galleryItems.filter((g) => g.category === 'Thursday Annadanam' || g.category === 'Devotees & Volunteers');
 
   return (
+    <>
+
+      {/* ---------- Cinematic Annadanam scroll hero ---------- */}
+      <ScrollVideoHero
+        video="videos/annadanam.mp4"
+        poster="images/annadanam-poster.jpg"
+        ariaLabel="Sai Baba Annadanam Seva"
+        videoLabel="Sai Baba stirring steaming prasadam, volunteers serving, devotees standing in line receiving prasadam"
+        heightVh={320}
+        stages={[
+          <>
+            <p className="text-xs font-bold tracking-[0.5em] text-amber-300 sm:text-sm">ANNADANAM SEVA</p>
+            <p className="cinematic-shadow mt-4 font-display text-4xl font-black leading-tight sm:text-6xl lg:text-7xl">
+              Sai Baba<br /><span className="text-amber-300">Annadanam Seva</span>
+            </p>
+            <p className="mt-4 font-serif2 text-xl italic text-amber-100 sm:text-2xl">Baba himself stirs the prasadam…</p>
+          </>,
+          <>
+            <h2 className="cinematic-shadow font-display text-3xl font-black leading-tight sm:text-5xl">
+              Every <span className="text-amber-300">Thursday</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base text-amber-50 sm:text-lg">
+              Prasadam is lovingly prepared, offered to Baba, and served hot by volunteers.
+            </p>
+          </>,
+          <>
+            <p className="text-xs font-bold tracking-[0.4em] text-amber-300">NO ONE RETURNS HUNGRY</p>
+            <h2 className="cinematic-shadow mt-3 font-display text-3xl font-black leading-tight sm:text-5xl">
+              Prasadam for Every Devotee
+            </h2>
+            <p className="mx-auto mt-3 max-w-lg text-sm text-amber-50 sm:text-base">
+              Devotees stand in line and receive Baba’s prasadam with folded hands.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <button type="button" onClick={() => go('donate')} className="rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-300">🪔 Donate for Annadanam</button>
+              <button type="button" onClick={() => go('donate')} className="rounded-full border-2 border-amber-300 bg-black/35 px-6 py-3 font-semibold text-amber-100 backdrop-blur transition hover:bg-black/55 focus:outline-none focus:ring-2 focus:ring-amber-300">🍚 Sponsor This Thursday</button>
+            </div>
+          </>,
+        ]}
+        fallback={
+          <>
+            <p className="font-display text-sm font-bold tracking-[0.45em] text-amber-300">ANNADANAM SEVA · EVERY THURSDAY</p>
+            <h2 className="cinematic-shadow mt-4 font-display text-4xl font-black leading-tight sm:text-6xl">Sai Baba Annadanam Seva</h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg text-amber-50">Prasadam lovingly prepared and served to every devotee, every Thursday.</p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <button type="button" onClick={() => go('donate')} className="rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-3 font-semibold text-white shadow-lg">🪔 Donate for Annadanam</button>
+              <button type="button" onClick={() => go('donate')} className="rounded-full border-2 border-amber-300 bg-black/35 px-6 py-3 font-semibold text-amber-100 backdrop-blur">🍚 Sponsor This Thursday</button>
+            </div>
+          </>
+        }
+      />
+      <div className="marigold-strip" aria-hidden="true">🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️</div>
+
     <div className="mx-auto max-w-7xl px-4 py-14">
       <SectionTitle eyebrow="Annadanam Seva" title="Every Thursday – Sai Baba Annadanam Seva"
         text="Annadanam — the gift of food — is among the greatest of all charities. Every Thursday, devotees are served a wholesome meal in Sai Baba’s name at Khajaguda." />
@@ -66,11 +121,11 @@ export default function Annadanam({ go }) {
               <button type="button" onClick={() => setVideoOpen(false)} aria-label="Close video" className="rounded-full bg-amber-100 px-3 py-1 font-bold text-orange-950">✕</button>
             </div>
             {/* Replace src with public/videos/annadanam.mp4 when the official video is provided */}
-            <video className="mt-3 aspect-video w-full rounded-2xl bg-black" controls poster="" aria-label="Annadanam video placeholder player">
-              <source src="videos/annadanam.mp4" type="video/mp4" />
+            <video className="mt-3 aspect-video w-full rounded-2xl bg-black" controls poster={`${import.meta.env.BASE_URL}images/annadanam-poster.jpg`} aria-label="Annadanam Seva video player">
+              <source src={`${import.meta.env.BASE_URL}videos/annadanam.mp4`} type="video/mp4" />
               Your browser does not support video playback.
             </video>
-            <p className="mt-3 text-sm text-stone-600">Video placeholder: place the official recording at <code>public/videos/annadanam.mp4</code> and it will play here automatically.</p>
+            <p className="mt-3 text-sm text-stone-600">Devotional Annadanam film — replace with the official Thursday recording at <code>public/videos/annadanam.mp4</code> when provided.</p>
           </div>
         </div>
       )}
@@ -79,10 +134,12 @@ export default function Annadanam({ go }) {
         <SectionTitle eyebrow="Gallery" title="Annadanam Moments" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {photos.map((p) => (
-            <figure key={p.id} className="overflow-hidden rounded-3xl border border-amber-200 bg-white shadow-sm">
+            <Tilt key={p.id} className="h-full">
+            <figure key={p.id} className="h-full overflow-hidden rounded-3xl border border-amber-200 bg-white shadow-sm">
               <div className="aspect-[4/3]"><SceneArt scene={p.scene} title={p.title} /></div>
               <figcaption className="p-3 text-sm font-semibold text-orange-950">{p.title}</figcaption>
             </figure>
+            </Tilt>
           ))}
         </div>
         <div className="mt-6 text-center">
@@ -102,11 +159,13 @@ export default function Annadanam({ go }) {
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {annadanamEvents[tab].map((e, i) => (
-            <article key={i} className="rounded-3xl border border-amber-200 bg-[#fffaf0] p-6 shadow-sm">
+            <Tilt key={i} className="h-full">
+            <article key={i} className="h-full rounded-3xl border border-amber-200 bg-[#fffaf0] p-6 shadow-sm">
               <p className="text-2xl" aria-hidden="true">{tab === 'upcoming' ? '📅' : '🙏'}</p>
               <h3 className="mt-2 font-display text-lg font-bold text-orange-950">{e.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-stone-600">{e.detail}</p>
             </article>
+            </Tilt>
           ))}
         </div>
       </section>
@@ -118,5 +177,6 @@ export default function Annadanam({ go }) {
         <div className="mx-auto mt-6 max-w-xl text-left"><PlaceholderNote>Donation amount for sponsoring one Thursday, serving time and devotee count to be confirmed by the temple office.</PlaceholderNote></div>
       </section>
     </div>
+    </>
   );
 }
