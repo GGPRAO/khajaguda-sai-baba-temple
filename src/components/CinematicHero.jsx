@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ChantControl from './ChantControl.jsx';
+import Marquee from './Marquee.jsx';
 
 /*
  * Cinematic scroll-scrubbed hero (like the reference reel):
@@ -21,17 +22,16 @@ const stageOpacity = (p, a, b, c, d) => {
 };
 
 function CtaButtons({ go }) {
-  const base = 'rounded-full px-6 py-3 font-semibold shadow-lg transition focus:outline-none focus:ring-2 focus:ring-amber-300';
   return (
     <div className="mt-7 flex flex-wrap justify-center gap-3">
-      <button type="button" onClick={() => go('annadanam')} className={`${base} bg-gradient-to-r from-amber-500 to-orange-600 text-white hover:brightness-110`}>
-        🍚 Thursday Annadanam Seva
+      <button type="button" onClick={() => go('annadanam')} className="pill-btn pill-saffron">
+        Thursday Annadanam →
       </button>
-      <button type="button" onClick={() => go('donate')} className={`${base} border-2 border-amber-300 bg-black/35 text-amber-100 backdrop-blur hover:bg-black/55`}>
-        🪔 Donate
+      <button type="button" onClick={() => go('donate')} className="pill-btn pill-dark">
+        Donate →
       </button>
-      <button type="button" onClick={() => go('contact')} className={`${base} border-2 border-white/50 bg-black/35 text-white backdrop-blur hover:bg-black/55`}>
-        📍 Visit the Temple
+      <button type="button" onClick={() => go('contact')} className="pill-btn pill-outline-cream">
+        Visit the Temple
       </button>
     </div>
   );
@@ -130,14 +130,16 @@ export default function CinematicHero({ go }) {
   // ---- Static fallback: reduced motion or video unavailable ----
   if (reduced || videoFailed) {
     return (
-      <section className="relative flex min-h-[92svh] items-center justify-center overflow-hidden bg-orange-950" aria-label="Welcome to Khajaguda Sai Baba Temple">
+      <section className="relative overflow-hidden bg-[#f5a800]" aria-label="Welcome to Khajaguda Sai Baba Temple">
+       <div className="relative m-3 flex min-h-[86svh] items-center justify-center overflow-hidden rounded-[2rem] bg-orange-950 sm:m-5">
         <img src={posterSrc} alt="Golden temple doors with diyas and marigold garlands" className="absolute inset-0 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/70" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/65" aria-hidden="true" />
         <div className="relative px-4 py-20 text-center text-white">
-          <p className="font-display text-sm font-bold tracking-[0.45em] text-amber-300">॥ OM SAI RAM ॥</p>
-          <h1 className="cinematic-shadow mt-4 font-display text-4xl font-black leading-tight sm:text-6xl">
-            Khajaguda<br />Sai Baba Temple
+          <p className="eyebrow-pill bg-[#431407] text-amber-300">Khajaguda · Om Sai Ram</p>
+          <h1 className="mega mega-hero cinematic-shadow mt-5">
+            Om<br />Sai Ram
           </h1>
+          <p className="mt-3 font-display text-xl font-bold tracking-wide text-amber-100 sm:text-2xl">Khajaguda Sai Baba Temple</p>
           <p className="mx-auto mt-5 max-w-xl text-lg text-amber-50">
             A sacred place of Shraddha and Saburi — faith and patience.
             Join the Annadanam Seva every Thursday.
@@ -145,6 +147,8 @@ export default function CinematicHero({ go }) {
           <CtaButtons go={go} />
           <div className="mt-6 flex justify-center"><ChantControl /></div>
         </div>
+       </div>
+       <Marquee items={['Om Sai Ram', 'Shraddha', 'Saburi', 'Annadanam Every Thursday', 'Sabka Malik Ek']} />
       </section>
     );
   }
@@ -152,7 +156,8 @@ export default function CinematicHero({ go }) {
   // ---- Cinematic scroll-scrubbed hero ----
   return (
     <section ref={sectionRef} className="relative h-[340vh]" aria-label="Welcome to Khajaguda Sai Baba Temple">
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-orange-950">
+      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden bg-[#f5a800]">
+       <div className="relative m-3 mb-0 flex-1 overflow-hidden rounded-[2rem] bg-orange-950 shadow-2xl sm:m-5 sm:mb-0">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
@@ -166,34 +171,34 @@ export default function CinematicHero({ go }) {
           onError={() => setVideoFailed(true)}
         />
         {/* Readability gradients */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/70" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/60" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.45)_100%)]" aria-hidden="true" />
 
         {/* Stage 1 — Om Sai Ram over the closed doors */}
         <div ref={stage1Ref} className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-white will-change-transform">
-          <p className="text-xs font-bold tracking-[0.5em] text-amber-300 sm:text-sm">KHAJAGUDA</p>
-          <p className="om-sai-ram mt-4 drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)] font-display text-5xl font-black tracking-wide sm:text-7xl lg:text-8xl" aria-label="Om Sai Ram">
-            Om Sai Ram
+          <p className="eyebrow-pill bg-[#431407] text-amber-300">Khajaguda Sai Baba Temple</p>
+          <p className="mega mega-hero cinematic-shadow mt-5 text-[#fff6e5]" aria-label="Om Sai Ram">
+            Om<br />Sai <span className="text-[#f5a800]">Ram</span>
           </p>
-          <p className="mt-4 font-serif2 text-xl italic text-amber-100 sm:text-2xl">“Sabka Malik Ek” — One God governs all</p>
+          <p className="mt-5 text-base font-bold uppercase tracking-[0.25em] text-amber-100 sm:text-lg">Sabka Malik Ek</p>
         </div>
 
         {/* Stage 2 — Temple name as the doors open */}
-        <div ref={stage2Ref} style={{ opacity: 0 }} className="absolute inset-0 flex flex-col items-center justify-end px-4 pb-[16svh] text-center text-white will-change-transform">
-          <h1 className="cinematic-shadow font-display text-4xl font-black leading-tight sm:text-6xl lg:text-7xl">
-            Khajaguda<br /><span className="text-amber-300">Sai Baba Temple</span>
+        <div ref={stage2Ref} style={{ opacity: 0 }} className="absolute inset-0 flex flex-col items-center justify-end px-4 pb-[12svh] text-center text-white will-change-transform">
+          <h1 className="mega mega-section cinematic-shadow text-[#fff6e5]">
+            Shraddha.<br /><span className="text-[#f5a800]">Saburi.</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-amber-50 sm:text-lg">
-            A sacred place of Shraddha and Saburi — faith and patience.
+          <p className="mx-auto mt-4 max-w-xl text-base font-medium text-amber-50 sm:text-lg">
+            Khajaguda Sai Baba Temple — faith and patience.
             Come for darshan, stay for blessings.
           </p>
         </div>
 
         {/* Stage 3 — Annadanam + CTAs at the blessing */}
-        <div ref={stage3Ref} style={{ opacity: 0 }} className="absolute inset-0 flex flex-col items-center justify-end px-4 pb-[10svh] text-center text-white will-change-transform">
-          <p className="text-xs font-bold tracking-[0.4em] text-amber-300">EVERY THURSDAY</p>
-          <h2 className="cinematic-shadow mt-3 font-display text-3xl font-black leading-tight sm:text-5xl">
-            Sai Baba Annadanam Seva
+        <div ref={stage3Ref} style={{ opacity: 0 }} className="absolute inset-0 flex flex-col items-center justify-end px-4 pb-[7svh] text-center text-white will-change-transform">
+          <p className="eyebrow-pill bg-[#f5a800] text-[#431407]">Every Thursday</p>
+          <h2 className="mega mega-section cinematic-shadow mt-4 text-[#fff6e5]">
+            Food is<br /><span className="text-[#f5a800]">Prayer</span>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm text-amber-50 sm:text-base">
             In Baba’s name, food is lovingly cooked and served to every devotee who comes.
@@ -203,7 +208,7 @@ export default function CinematicHero({ go }) {
         </div>
 
         {/* Scroll indicator */}
-        <div ref={scrollHintRef} className="pointer-events-none absolute inset-x-0 bottom-7 flex flex-col items-center gap-2 text-amber-100" aria-hidden="true">
+        <div ref={scrollHintRef} className="pointer-events-none absolute inset-x-0 bottom-5 flex flex-col items-center gap-2 text-amber-100" aria-hidden="true">
           <span className="text-[11px] font-bold tracking-[0.35em]">SCROLL</span>
           <span className="scroll-hint-arrow block h-9 w-6 rounded-full border-2 border-amber-200/80">
             <span className="mx-auto mt-1.5 block h-2 w-1 rounded-full bg-amber-200" />
@@ -212,8 +217,12 @@ export default function CinematicHero({ go }) {
 
         {/* Scroll progress */}
         <div className="absolute inset-x-0 bottom-0 h-1 bg-white/15" aria-hidden="true">
-          <div ref={progressBarRef} className="h-full origin-left bg-gradient-to-r from-amber-400 to-orange-500" style={{ transform: 'scaleX(0)' }} />
+          <div ref={progressBarRef} className="h-full origin-left bg-amber-400" style={{ transform: 'scaleX(0)' }} />
         </div>
+       </div>
+       <div className="shrink-0">
+         <Marquee items={['Om Sai Ram', 'Shraddha', 'Saburi', 'Annadanam Every Thursday', 'Sabka Malik Ek']} />
+       </div>
       </div>
     </section>
   );

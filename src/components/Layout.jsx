@@ -6,24 +6,28 @@ export function Header({ page, go }) {
   const [open, setOpen] = useState(false);
   useEffect(() => { setOpen(false); }, [page]);
   return (
-    <header className="sticky top-0 z-40 border-b border-amber-200 bg-[#fffaf0]/95 shadow-sm backdrop-blur">
+    <header className="sticky top-0 z-40 border-b-2 border-[#431407]/10 bg-[#fff6e5]/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
         <button type="button" onClick={() => go('home')} className="flex items-center gap-3 text-left focus:outline-none focus:ring-2 focus:ring-amber-400 rounded-lg" aria-label="Khajaguda Sai Baba Temple – home">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-amber-500 to-orange-700 text-xl text-white shadow" aria-hidden="true">🛕</span>
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-[#f5a800] text-xl shadow" aria-hidden="true">🛕</span>
           <span>
             <span className="block font-display text-base font-bold leading-tight text-orange-950 sm:text-lg">Khajaguda Sai Baba Temple</span>
             <span className="block text-xs font-semibold tracking-[0.25em] text-amber-700">OM SAI RAM</span>
           </span>
         </button>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          {navItems.map((item) => (
+          {navItems.filter((i) => i.id !== 'donate').map((item) => (
             <button key={item.id} type="button" onClick={() => go(item.id)} aria-current={page === item.id ? 'page' : undefined}
-              className={`rounded-full px-3.5 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-400 ${page === item.id ? 'bg-amber-600 text-white shadow' : 'text-orange-950 hover:bg-amber-100'}`}>
+              className={`rounded-full px-3.5 py-2 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-amber-400 ${page === item.id ? 'bg-[#431407] text-[#fff6e5]' : 'text-[#431407] hover:bg-[#f5a800]/30'}`}>
               {item.label}
             </button>
           ))}
         </nav>
-        <button type="button" className="rounded-lg border border-amber-300 px-3 py-2 text-orange-950 lg:hidden" aria-expanded={open} aria-label="Toggle navigation menu" onClick={() => setOpen(!open)}>
+        <button type="button" onClick={() => go('donate')} aria-current={page === 'donate' ? 'page' : undefined}
+          className="pill-btn pill-dark ml-auto shrink-0 !px-5 !py-2.5 text-sm lg:ml-0">
+          Donate →
+        </button>
+        <button type="button" className="rounded-full border-2 border-[#431407]/20 px-3 py-2 text-[#431407] lg:hidden" aria-expanded={open} aria-label="Toggle navigation menu" onClick={() => setOpen(!open)}>
           {open ? '✕' : '☰'}
         </button>
       </div>
@@ -82,8 +86,8 @@ export function Footer({ go }) {
 export function SectionTitle({ eyebrow, title, text }) {
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center">
-      {eyebrow && <p className="text-xs font-bold uppercase tracking-[0.3em] text-amber-700">{eyebrow}</p>}
-      <h2 className="mt-2 font-display text-3xl font-bold text-orange-950 sm:text-4xl">{title}</h2>
+      {eyebrow && <p className="eyebrow-pill bg-[#431407] text-amber-300">{eyebrow}</p>}
+      <h2 className="mega mt-4 text-4xl text-[#431407] sm:text-6xl">{title}</h2>
       <div className="mx-auto mt-4 flex items-center justify-center gap-2" aria-hidden="true">
         <span className="h-px w-14 bg-amber-400" /><span className="text-amber-600">🪔</span><span className="h-px w-14 bg-amber-400" />
       </div>

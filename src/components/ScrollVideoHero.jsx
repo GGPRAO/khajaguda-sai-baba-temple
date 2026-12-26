@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Marquee from './Marquee.jsx';
 
 /*
  * Reusable cinematic scroll-scrubbed video section.
@@ -26,6 +27,8 @@ const stageOpacity = (p, a, b, c, d) => {
 
 export default function ScrollVideoHero({
   video, poster, ariaLabel, videoLabel, heightVh = 320, stages = [], fallback,
+  marqueeItems, marqueeClassName = 'bg-[#431407] text-amber-300',
+  frameClassName = 'bg-[#f5a800]',
 }) {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
@@ -109,23 +112,27 @@ export default function ScrollVideoHero({
 
   if (reduced || videoFailed) {
     return (
-      <section className="relative flex min-h-[92svh] items-center justify-center overflow-hidden bg-orange-950" aria-label={ariaLabel}>
-        <img src={posterSrc} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/70" aria-hidden="true" />
-        <div className="relative px-4 py-20 text-center text-white">{fallback}</div>
+      <section className={`relative overflow-hidden ${frameClassName}`} aria-label={ariaLabel}>
+        <div className="relative m-3 flex min-h-[86svh] items-center justify-center overflow-hidden rounded-[2rem] bg-orange-950 sm:m-5">
+          <img src={posterSrc} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/65" aria-hidden="true" />
+          <div className="relative px-4 py-20 text-center text-white">{fallback}</div>
+        </div>
+        {marqueeItems && <Marquee items={marqueeItems} className={marqueeClassName} />}
       </section>
     );
   }
 
   const stageClass = [
     'absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-white will-change-transform',
-    'absolute inset-0 flex flex-col items-center justify-end px-4 pb-[16svh] text-center text-white will-change-transform',
-    'absolute inset-0 flex flex-col items-center justify-end px-4 pb-[10svh] text-center text-white will-change-transform',
+    'absolute inset-0 flex flex-col items-center justify-end px-4 pb-[20svh] text-center text-white will-change-transform',
+    'absolute inset-0 flex flex-col items-center justify-end px-4 pb-[15svh] text-center text-white will-change-transform',
   ];
 
   return (
     <section ref={sectionRef} className="relative" style={{ height: `${heightVh}vh` }} aria-label={ariaLabel}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-orange-950">
+      <div className={`sticky top-0 flex h-[100svh] flex-col overflow-hidden ${frameClassName}`}>
+       <div className="relative m-3 mb-0 flex-1 overflow-hidden rounded-[2rem] bg-orange-950 shadow-2xl sm:m-5 sm:mb-0">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
@@ -147,15 +154,19 @@ export default function ScrollVideoHero({
           </div>
         ))}
 
-        <div ref={scrollHintRef} className="pointer-events-none absolute inset-x-0 bottom-7 flex flex-col items-center gap-2 text-amber-100" aria-hidden="true">
+        <div ref={scrollHintRef} className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center gap-2 text-amber-100" aria-hidden="true">
           <span className="text-[11px] font-bold tracking-[0.35em]">SCROLL</span>
           <span className="scroll-hint-arrow block h-9 w-6 rounded-full border-2 border-amber-200/80">
             <span className="mx-auto mt-1.5 block h-2 w-1 rounded-full bg-amber-200" />
           </span>
         </div>
         <div className="absolute inset-x-0 bottom-0 h-1 bg-white/15" aria-hidden="true">
-          <div ref={progressBarRef} className="h-full origin-left bg-gradient-to-r from-amber-400 to-orange-500" style={{ transform: 'scaleX(0)' }} />
+          <div ref={progressBarRef} className="h-full origin-left bg-amber-400" style={{ transform: 'scaleX(0)' }} />
         </div>
+       </div>
+       {marqueeItems
+         ? <div className="shrink-0"><Marquee items={marqueeItems} className={marqueeClassName} /></div>
+         : <div className="h-3 shrink-0 sm:h-5" aria-hidden="true" />}
       </div>
     </section>
   );
