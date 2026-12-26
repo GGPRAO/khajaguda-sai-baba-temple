@@ -1,74 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { SaiBabaFigure, Diya, SceneArt } from '../components/Artwork.jsx';
-import ChantControl from '../components/ChantControl.jsx';
+import { SceneArt } from '../components/Artwork.jsx';
+import CinematicHero from '../components/CinematicHero.jsx';
 import { SectionTitle } from '../components/Layout.jsx';
 import { teachings } from '../data/siteData.js';
-
-const flowers = Array.from({ length: 18 }, (_, i) => ({
-  left: `${(i * 53) % 100}%`, delay: `${(i % 9) * 1.4}s`, duration: `${11 + (i % 6) * 2}s`,
-  size: 14 + (i % 4) * 7, emoji: ['🌼', '🌸', '🏵️', '🌺'][i % 4],
-}));
 
 export default function Home({ go }) {
   return (
     <>
-      {/* ---------- Animated hero ---------- */}
-      <section className="hero relative overflow-hidden" aria-label="Welcome to Khajaguda Sai Baba Temple">
-        <div className="divine-rays" aria-hidden="true" />
-        <div className="absolute inset-0" aria-hidden="true">
-          {flowers.map((f, i) => (
-            <span key={i} className="falling-flower" style={{ left: f.left, animationDelay: f.delay, animationDuration: f.duration, fontSize: f.size }}>{f.emoji}</span>
-          ))}
-        </div>
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-14 lg:grid-cols-2 lg:pt-20">
-          <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <p className="om-sai-ram font-display text-lg font-bold tracking-[0.35em] text-amber-700" aria-label="Om Sai Ram">॥ OM SAI RAM ॥</p>
-            <h1 className="mt-3 font-display text-4xl font-black leading-tight text-orange-950 sm:text-5xl lg:text-6xl">
-              Khajaguda<br /><span className="gold-text">Sai Baba Temple</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-stone-700">
-              A sacred place of Shraddha and Saburi — faith and patience. Come for darshan,
-              stay for blessings, and join the Annadanam Seva every Thursday.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <button type="button" onClick={() => go('annadanam')} className="rounded-full bg-gradient-to-r from-amber-600 to-orange-600 px-6 py-3 font-semibold text-white shadow-lg hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-400">
-                🍚 Thursday Annadanam Seva
-              </button>
-              <button type="button" onClick={() => go('donate')} className="rounded-full border-2 border-amber-600 bg-white/80 px-6 py-3 font-semibold text-amber-800 hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-400">
-                🪔 Donate
-              </button>
-              <button type="button" onClick={() => go('contact')} className="rounded-full border-2 border-orange-200 bg-white/60 px-6 py-3 font-semibold text-orange-950 hover:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
-                📍 Visit the Temple
-              </button>
-            </div>
-            <div className="mt-6"><ChantControl /></div>
-            <p className="mt-2 text-xs text-stone-500">Soft generated devotional ambience (no copyrighted audio). Replace with an official recording anytime — see README.</p>
-          </motion.div>
-
-          <div className="relative mx-auto w-full max-w-md" aria-hidden="false">
-            <div className="temple-arch relative overflow-hidden px-6 pb-4 pt-10">
-              <div className="halo-pulse" aria-hidden="true" />
-              {/* Sai Baba walking in, then blessing */}
-              <motion.div
-                initial={{ x: -190, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 2.6, ease: 'easeOut' }}
-                className="relative z-10 mx-auto w-52 sm:w-64"
-              >
-                <div className="baba-walk"><SaiBabaFigure className="w-full drop-shadow-2xl" /></div>
-              </motion.div>
-              <div className="relative z-10 -mt-3 flex items-end justify-center gap-5" aria-hidden="true">
-                <Diya className="w-14" /><Diya className="w-20" delay="0.35s" /><Diya className="w-14" delay="0.7s" />
-              </div>
-              <p className="relative z-10 pb-2 pt-1 text-center font-serif2 text-xl italic text-orange-900">“Sabka Malik Ek” — One God governs all</p>
-            </div>
-            <p className="mt-3 text-center text-xs text-stone-500">Respectful illustration placeholder — official Sai Baba photograph to be added.</p>
-          </div>
-        </div>
-        <div className="marigold-strip" aria-hidden="true">🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️</div>
-      </section>
+      {/* ---------- Cinematic scroll-scrubbed hero ---------- */}
+      <CinematicHero go={go} />
+      <div className="marigold-strip" aria-hidden="true">🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️</div>
 
       {/* ---------- Annadanam highlight ---------- */}
       <section className="bg-gradient-to-b from-amber-50 to-white py-16" aria-labelledby="home-annadanam">
