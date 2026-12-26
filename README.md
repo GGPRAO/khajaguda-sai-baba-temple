@@ -19,6 +19,15 @@ with no server configuration.
   `prefers-reduced-motion` or a video load failure falls back to a static poster hero.
   To replace the hero, drop a new MP4 at `public/videos/hero.mp4` (16:9, muted, no text,
   ideally ≤5 MB with frequent keyframes for smooth scrubbing) and update the poster image.
+- **3D temple building + Annadanam scroll films** — Home has a second pinned scroll section
+  (`public/videos/temple-3d.mp4`): a 3D white-and-gold gopuram temple orbits towards its glowing
+  entrance. The Annadanam page opens with its own scroll film (`public/videos/annadanam.mp4`):
+  Sai Baba stirring steaming prasadam → volunteers serving → devotees in line receiving prasadam.
+  Both reuse `src/components/ScrollVideoHero.jsx`; replace the MP4/poster files to update.
+- **Site-wide 3D depth** — cards across Home, Annadanam, About, Gallery, Donation and Leadership
+  tilt in perspective following mouse/finger (`src/components/Tilt.jsx`), with gold shine, layered
+  shadows and depth layers. Leadership cards idle-float in 3D on touch devices; the Chairman card
+  is featured larger. All 3D motion is disabled for `prefers-reduced-motion`.
 - **Chanting ambience control** — Play/Pause + Mute. Sound is a soft tanpura-style drone + temple
   bell **generated live with WebAudio**, so no copyrighted chanting audio is bundled.
 - **Annadanam Seva** — “Every Thursday – Sai Baba Annadanam Seva”, cooking/serving/volunteer
