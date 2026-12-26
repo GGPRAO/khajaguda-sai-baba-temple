@@ -92,6 +92,52 @@ body { background: #fffdf8; }
   50% { transform: translateY(7px); opacity: 1; }
 }
 
+/* ---------- Site-wide 3D depth ---------- */
+.tilt-scene { perspective: 1100px; }
+.tilt-card {
+  position: relative; height: 100%;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 38px -18px rgba(124, 45, 18, 0.45),
+    0 4px 14px -6px rgba(217, 119, 6, 0.35),
+    inset 0 0 0 1px rgba(245, 158, 11, 0.18);
+  will-change: transform;
+}
+.tilt-card:hover, .tilt-card:active {
+  transition: transform 0.08s ease-out, box-shadow 0.35s ease;
+  box-shadow: 0 34px 60px -22px rgba(124, 45, 18, 0.6),
+    0 0 0 1px rgba(245, 158, 11, 0.45),
+    0 0 34px -6px rgba(245, 158, 11, 0.55);
+}
+.tilt-shine {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 214, 130, 0.35), rgba(255, 214, 130, 0) 55%);
+  opacity: 0; transition: opacity 0.3s ease; transform: translateZ(2px);
+}
+.tilt-card:hover .tilt-shine, .tilt-card:active .tilt-shine { opacity: 1; }
+.depth-1 { transform: translateZ(28px); }
+.depth-2 { transform: translateZ(52px); }
+.depth-3 { transform: translateZ(78px); }
+
+/* Gentle idle 3D float (leadership cards, touch devices) */
+.float-3d { animation: float-3d 6s ease-in-out infinite; }
+@keyframes float-3d {
+  0%, 100% { transform: rotateX(2.5deg) rotateY(-4deg) translateY(0); }
+  50% { transform: rotateX(-2deg) rotateY(4deg) translateY(-7px); }
+}
+
+/* Gold shine sweep across leadership cards */
+.shine-sweep { position: relative; overflow: hidden; }
+.shine-sweep::after {
+  content: ''; position: absolute; inset: -40% auto -40% -70%; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 224, 160, 0.5), transparent);
+  transform: rotate(12deg); animation: shine-sweep 5.5s ease-in-out infinite; pointer-events: none;
+}
+@keyframes shine-sweep { 0%, 55% { left: -70%; } 85%, 100% { left: 135%; } }
+
 .marigold-strip {
   overflow: hidden; white-space: nowrap; text-align: center; font-size: 20px; letter-spacing: 6px;
   padding: 8px 0; background: linear-gradient(90deg, #7c2d12, #b45309, #7c2d12);
