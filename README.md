@@ -12,9 +12,13 @@ with no server configuration.
 
 ## Features
 
-- **Animated homepage** — Sai Baba illustration walks in and blesses devotees (respectful SVG/CSS
-  animation), divine golden light rays + pulsing halo, falling flowers, flickering diyas,
-  shimmering “Om Sai Ram”, marigold strip, smooth scroll, Framer Motion section reveals.
+- **Cinematic scroll homepage** — full-screen AI hero video (`public/videos/hero.mp4`, poster
+  `public/images/hero-poster.jpg`): golden temple doors open to reveal Sai Baba blessing as you
+  scroll (pinned 340vh section, scroll position drives `video.currentTime` with eased scrubbing).
+  Text stages reveal with scroll: “Om Sai Ram” → temple name → Thursday Annadanam + CTAs.
+  `prefers-reduced-motion` or a video load failure falls back to a static poster hero.
+  To replace the hero, drop a new MP4 at `public/videos/hero.mp4` (16:9, muted, no text,
+  ideally ≤5 MB with frequent keyframes for smooth scrubbing) and update the poster image.
 - **Chanting ambience control** — Play/Pause + Mute. Sound is a soft tanpura-style drone + temple
   bell **generated live with WebAudio**, so no copyrighted chanting audio is bundled.
 - **Annadanam Seva** — “Every Thursday – Sai Baba Annadanam Seva”, cooking/serving/volunteer
