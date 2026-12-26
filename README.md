@@ -12,6 +12,15 @@ with no server configuration.
 
 ## Features
 
+- **Product-landing redesign (reference-reel approach)** — bold solid saffron/cream/deep-maroon
+  sections, huge Archivo display type ("Om Sai Ram" → "Shraddha. Saburi." → "Food is Prayer"
+  → "Come for Darshan"), marquee ticker strips (`src/components/Marquee.jsx`, e.g.
+  "OM SAI RAM ✦ SHRADDHA ✦ SABURI ✦ ANNADANAM EVERY THURSDAY"), minimal nav (logo left,
+  links centre, pill **Donate →** top-right), rounded pill CTAs, generous whitespace.
+  Scroll-scrub videos sit in large rounded frames on solid colour; Home flows hero →
+  Annadanam big-type section → 3D temple scroll film → teachings → leadership teaser →
+  donate band. Annadanam page top uses the same approach.
+
 - **Cinematic scroll homepage** — full-screen AI hero video (`public/videos/hero.mp4`, poster
   `public/images/hero-poster.jpg`): golden temple doors open to reveal Sai Baba blessing as you
   scroll (pinned 340vh section, scroll position drives `video.currentTime` with eased scrubbing).
