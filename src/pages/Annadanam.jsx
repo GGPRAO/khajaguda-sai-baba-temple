@@ -4,6 +4,7 @@ import { SceneArt } from '../components/Artwork.jsx';
 import { SectionTitle, PlaceholderNote } from '../components/Layout.jsx';
 import ScrollVideoHero from '../components/ScrollVideoHero.jsx';
 import Tilt from '../components/Tilt.jsx';
+import Marquee from '../components/Marquee.jsx';
 import { annadanamEvents, galleryItems } from '../data/siteData.js';
 
 const steps = [
@@ -29,49 +30,51 @@ export default function Annadanam({ go }) {
         ariaLabel="Sai Baba Annadanam Seva"
         videoLabel="Sai Baba stirring steaming prasadam, volunteers serving, devotees standing in line receiving prasadam"
         heightVh={320}
+        frameClassName="bg-[#f5a800]"
+        marqueeItems={['Annadanam Every Thursday', 'Food is Prayer', 'No One Returns Hungry', 'Om Sai Ram']}
         stages={[
           <>
-            <p className="text-xs font-bold tracking-[0.5em] text-amber-300 sm:text-sm">ANNADANAM SEVA</p>
-            <p className="cinematic-shadow mt-4 font-display text-4xl font-black leading-tight sm:text-6xl lg:text-7xl">
-              Sai Baba<br /><span className="text-amber-300">Annadanam Seva</span>
+            <p className="eyebrow-pill bg-[#431407] text-amber-300">Annadanam Seva</p>
+            <p className="mega mega-hero cinematic-shadow mt-5 text-[#fff6e5]">
+              Food is<br /><span className="text-[#f5a800]">Prayer</span>
             </p>
-            <p className="mt-4 font-serif2 text-xl italic text-amber-100 sm:text-2xl">Baba himself stirs the prasadam…</p>
+            <p className="mt-5 text-base font-bold uppercase tracking-[0.25em] text-amber-100 sm:text-lg">Baba stirs the prasadam</p>
           </>,
           <>
-            <h2 className="cinematic-shadow font-display text-3xl font-black leading-tight sm:text-5xl">
-              Every <span className="text-amber-300">Thursday</span>
+            <h2 className="mega mega-section cinematic-shadow text-[#fff6e5]">
+              Every<br /><span className="text-[#f5a800]">Thursday</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base text-amber-50 sm:text-lg">
               Prasadam is lovingly prepared, offered to Baba, and served hot by volunteers.
             </p>
           </>,
           <>
-            <p className="text-xs font-bold tracking-[0.4em] text-amber-300">NO ONE RETURNS HUNGRY</p>
-            <h2 className="cinematic-shadow mt-3 font-display text-3xl font-black leading-tight sm:text-5xl">
-              Prasadam for Every Devotee
+            <p className="eyebrow-pill bg-[#f5a800] text-[#431407]">No One Returns Hungry</p>
+            <h2 className="mega mega-section cinematic-shadow mt-4 text-[#fff6e5]">
+              Prasadam for<br /><span className="mega-outline">Everyone</span>
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-sm text-amber-50 sm:text-base">
               Devotees stand in line and receive Baba’s prasadam with folded hands.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <button type="button" onClick={() => go('donate')} className="rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-300">🪔 Donate for Annadanam</button>
-              <button type="button" onClick={() => go('donate')} className="rounded-full border-2 border-amber-300 bg-black/35 px-6 py-3 font-semibold text-amber-100 backdrop-blur transition hover:bg-black/55 focus:outline-none focus:ring-2 focus:ring-amber-300">🍚 Sponsor This Thursday</button>
+              <button type="button" onClick={() => go('donate')} className="pill-btn pill-saffron">Donate for Annadanam →</button>
+              <button type="button" onClick={() => go('donate')} className="pill-btn pill-outline-cream">Sponsor This Thursday</button>
             </div>
           </>,
         ]}
         fallback={
           <>
-            <p className="font-display text-sm font-bold tracking-[0.45em] text-amber-300">ANNADANAM SEVA · EVERY THURSDAY</p>
-            <h2 className="cinematic-shadow mt-4 font-display text-4xl font-black leading-tight sm:text-6xl">Sai Baba Annadanam Seva</h2>
+            <p className="eyebrow-pill bg-[#431407] text-amber-300">Annadanam Seva · Every Thursday</p>
+            <h2 className="mega mega-hero cinematic-shadow mt-5 text-[#fff6e5]">Food is Prayer</h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-amber-50">Prasadam lovingly prepared and served to every devotee, every Thursday.</p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <button type="button" onClick={() => go('donate')} className="rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-3 font-semibold text-white shadow-lg">🪔 Donate for Annadanam</button>
-              <button type="button" onClick={() => go('donate')} className="rounded-full border-2 border-amber-300 bg-black/35 px-6 py-3 font-semibold text-amber-100 backdrop-blur">🍚 Sponsor This Thursday</button>
+              <button type="button" onClick={() => go('donate')} className="pill-btn pill-saffron">Donate for Annadanam →</button>
+              <button type="button" onClick={() => go('donate')} className="pill-btn pill-outline-cream">Sponsor This Thursday</button>
             </div>
           </>
         }
       />
-      <div className="marigold-strip" aria-hidden="true">🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️🌼🏵️</div>
+
 
     <div className="mx-auto max-w-7xl px-4 py-14">
       <SectionTitle eyebrow="Annadanam Seva" title="Every Thursday – Sai Baba Annadanam Seva"
@@ -170,13 +173,14 @@ export default function Annadanam({ go }) {
         </div>
       </section>
 
-      <section className="mt-16 rounded-[2rem] bg-gradient-to-r from-orange-800 via-amber-700 to-orange-800 px-6 py-12 text-center text-white shadow-xl" aria-label="Donate for Annadanam">
-        <h2 className="font-display text-3xl font-bold">Sponsor a Thursday Annadanam</h2>
+      <section className="section-maroon mt-16 rounded-[2rem] px-6 py-14 text-center shadow-xl" aria-label="Donate for Annadanam">
+        <h2 className="mega mega-section">Sponsor a<br /><span className="text-[#f5a800]">Thursday</span></h2>
         <p className="mx-auto mt-3 max-w-2xl text-amber-100">Your contribution buys rice, dal, vegetables and provisions served to devotees in Baba’s name. Every rupee becomes a meal and a blessing.</p>
-        <button type="button" onClick={() => go('donate')} className="mt-6 rounded-full bg-white px-8 py-3.5 font-bold text-orange-900 shadow hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-white">🪔 Donate for Annadanam Seva</button>
+        <button type="button" onClick={() => go('donate')} className="pill-btn pill-saffron mt-8 !px-10 !py-4">Donate for Annadanam Seva →</button>
         <div className="mx-auto mt-6 max-w-xl text-left"><PlaceholderNote>Donation amount for sponsoring one Thursday, serving time and devotee count to be confirmed by the temple office.</PlaceholderNote></div>
       </section>
     </div>
+    <Marquee items={['Food is Prayer', 'Annadanam Every Thursday', 'Om Sai Ram']} className="bg-[#f5a800] text-[#431407]" />
     </>
   );
 }
